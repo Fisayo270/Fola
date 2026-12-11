@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ef">
+  <meta name="description" content="FOLA is a considered guide to fashion, beauty and the art of living well.">
+  <title>FOLA — A softer kind of everyday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement">A little more beauty in the everyday <span aria-hidden="true">✳</span></div>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="FOLA home">FOLA<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#fashion">Fashion</a><a href="#beauty">Beauty</a><a href="#lifestyle">Lifestyle</a><a href="#journal">Journal</a><a href="#gallery">Gallery</a>
+    </nav>
+    <a class="header-contact" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A journal for the life you love</p>
+        <h1 id="hero-title">A softer kind<br>of <em>everyday.</em></h1>
+        <p class="hero-intro">Thoughtful notes on personal style, little rituals and finding beauty in the in-between.</p>
+        <a class="text-link" href="#journal">Explore the journal <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-image image-frame">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85" alt="Woman in a flowing neutral dress in warm afternoon light">
+        <span class="image-note">The art of being, beautifully.</span>
+      </div>
+      <span class="hero-index">01 — 06</span>
+    </section>
+
+    <section class="intro section-pad" id="about">
+      <p class="eyebrow">A note from FOLA</p>
+      <h2>For the things that make<br>ordinary days <em>feel like yours.</em></h2>
+      <p class="intro-text">FOLA is a space to pause, get inspired and come back to what feels like you. Considered style, meaningful moments and a gentler way of doing it all.</p>
+      <a class="text-link" href="#contact">A little more about us <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="stories section-pad" id="journal">
+      <div class="section-heading"><div><p class="eyebrow">The FOLA edit</p><h2>Notes for <em>living well.</em></h2></div><a class="text-link" href="#gallery">View all stories <span aria-hidden="true">↗</span></a></div>
+      <div class="story-grid">
+        <article class="story-card" id="fashion">
+          <a class="story-image image-frame" href="#contact" aria-label="Read The pieces we reach for"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Friends browsing a thoughtfully styled clothing shop"><span class="image-arrow" aria-hidden="true">↗</span></a>
+          <p class="eyebrow">Personal style · 5 min read</p><h3><a href="#contact">The pieces we reach for, again and again</a></h3><p class="story-summary">A slower, more personal approach to getting dressed.</p>
+        </article>
+        <article class="story-card" id="beauty">
+          <a class="story-image image-frame" href="#contact" aria-label="Read A ritual, not a routine"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85" alt="Skincare bottles arranged in soft natural light"><span class="image-arrow" aria-hidden="true">↗</span></a>
+          <p class="eyebrow">Beauty · 4 min read</p><h3><a href="#contact">A ritual, not a routine</a></h3><p class="story-summary">Making a little room for care in the middle of it all.</p>
+        </article>
+        <article class="story-card" id="lifestyle">
+          <a class="story-image image-frame" href="#contact" aria-label="Read The beauty of a slower Sunday"><img src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?auto=format&fit=crop&w=1000&q=85" alt="A calm, sunlit living room with natural textures"><span class="image-arrow" aria-hidden="true">↗</span></a>
+          <p class="eyebrow">At home · 6 min read</p><h3><a href="#contact">The beauty of a slower Sunday</a></h3><p class="story-summary">A few small ways to make the weekend feel like a deep breath.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-band" id="gallery"><div class="quote-image" role="img" aria-label="Soft, sunlit flowers"></div><div class="quote-copy"><p class="eyebrow">A gentle reminder</p><blockquote>“There is beauty in paying attention.”</blockquote><span>Make space for what matters.</span></div></section>
+
+    <section class="newsletter section-pad" id="contact">
+      <p class="eyebrow">A note in your inbox</p><h2>A little loveliness,<br><em>delivered occasionally.</em></h2>
+      <p>Thoughtful reads, considered finds and a reason to slow down. No noise, just a note from us.</p>
+      <form class="newsletter-form"><label class="visually-hidden" for="email">Your email address</label><input id="email" name="email" type="email" placeholder="Your email address" required><button type="submit">Join the list <span aria-hidden="true">↗</span></button></form>
+      <p class="form-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark" href="#home">FOLA<span>.</span></a><p>A softer kind of everyday.</p><div class="footer-links"><a href="#about">About</a><a href="#journal">Journal</a><a href="mailto:hello@fola.example">Contact</a><a href="#home">Instagram ↗</a></div><small>© <span id="year"></span> FOLA. Made with intention.</small></footer>
+</body>
+</html>
