@@ -27,7 +27,11 @@ jobs:
           echo "Branch: $GITHUB_REF"
           echo "Event: $GITHUB_EVENT_NAME"
 
-      # Step 3: Configure AWS credentials using OIDC
+      # Step 3: Inspect GitHub OIDC claims
+      - name: Inspect GitHub OIDC claims
+        uses: github/actions-oidc-debugger@main
+
+      # Step 4: Configure AWS credentials using OIDC
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -35,12 +39,12 @@ jobs:
           aws-region: us-east-1
           role-session-name: GitHubActionsDebug
 
-      # Step 4: Verify AWS identity
+      # Step 5: Verify AWS identity
       - name: Verify AWS identity
         run: |
           aws sts get-caller-identity
 
-      # Step 5: Deploy website to S3
+      # Step 6: Deploy website to S3
       - name: Deploy website to S3
         run: |
           aws s3 sync ./ s3://${{ vars.S3_BUCKET }} \
@@ -48,7 +52,7 @@ jobs:
             --exclude ".git/*" \
             --exclude ".github/*"
 
-      # Step 6: Invalidate CloudFront cache
+      # Step 7: Invalidate CloudFront cache
       - name: Invalidate CloudFront cache
         run: |
           aws cloudfront create-invalidation \
