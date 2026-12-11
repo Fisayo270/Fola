@@ -16,28 +16,39 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Step 2: Debug GitHub OIDC context
       - name: Debug GitHub OIDC context
         run: |
           echo "Repository: $GITHUB_REPOSITORY"
           echo "Branch: $GITHUB_REF"
           echo "Event: $GITHUB_EVENT_NAME"
 
+      # Step 3: Configure AWS credentials using OIDC
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
+          role-session-name: GitHubActionsDebug
 
+      # Step 4: Verify AWS identity
+      - name: Verify AWS identity
+        run: |
+          aws sts get-caller-identity
+
+      # Step 5: Deploy website to S3
       - name: Deploy website to S3
         run: |
-          aws s3 sync . s3://${{ vars.S3_BUCKET }} \
+          aws s3 sync ./ s3://${{ vars.S3_BUCKET }} \
             --delete \
             --exclude ".git/*" \
             --exclude ".github/*"
 
+      # Step 6: Invalidate CloudFront cache
       - name: Invalidate CloudFront cache
         run: |
           aws cloudfront create-invalidation \
